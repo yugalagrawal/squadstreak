@@ -98,5 +98,26 @@ Row-Level Security: a user can read/write rows only for challenges they're a mem
 
 ---
 
-## 7. Open decision
-Backend ecosystem: **Supabase (recommended)** vs stay on **Firebase (Firestore)** vs **Cloudflare (D1/Workers)**. Everything above assumes Supabase; the data model and scaling rule port to any of them.
+## 7. Backend: Supabase (decided)
+Postgres + Auth + Realtime + `pg_cron`, on the free tier. Data model and scaling rule above are built for it.
+
+---
+
+## 8. Photo proof & monthly recaps (the #1 budget risk)
+
+Photos are what actually blows a free tier — raw uploads plus everyone viewing them. **Rule: never store or serve raw photos.** There are two *different* needs with two *different* homes:
+
+### A) Photo proof — others must see it (challenge toggles "photo required")
+A pic only your own device holds is not proof — the squad can't verify it. So shared storage is needed, but kept cheap:
+- **Compress on-device before upload** → ~720px WebP (~40–70 KB), never the raw 2–4 MB photo. 10–40× smaller.
+- **Auto-expire.** Proof is transient — it matters in the moment, not forever. A cron job deletes proof images after the period (e.g. 14–30 days), so storage stays flat instead of growing.
+- **Where:** start on **Supabase Storage** (1 GB / 5 GB egress — fine with small+expiring thumbnails at launch). If views grow, move blobs to **Cloudflare R2** (10 GB free and **zero egress fees** — the key win when many people view images); Supabase keeps only the URL.
+- **Privacy:** signed URLs + RLS so only challenge members see a member's proof.
+
+### B) Personal recap — only you see it (the "1-month gym recap" montage)
+This is the perfect job for **on-device** storage, and it costs the DB nothing:
+- Keep full-res copies in the logger's own browser (**IndexedDB**).
+- Generate the recap **client-side** (collage / reel) from those local photos; the user exports/shares the finished file.
+- Trade-off: device-only isn't backed up (clearing the browser loses it) — offer an optional user-controlled "save recap" export.
+
+**Net:** mandatory-photo proof → small, expiring, shared thumbnail (cheap). Monthly recap → full-res, on-device, free. Don't conflate the two.
