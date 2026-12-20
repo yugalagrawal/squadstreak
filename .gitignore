@@ -1,2 +1,2 @@
-# bros-tracker-backups
-/*.json
+.DS_Store
+/backups/

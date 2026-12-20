@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SquadStreak — Keep each other honest</title>
+<meta name="description" content="Create any challenge, set the points, rally your squad, and compete to keep the streak alive — with real stakes on the line." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0b0d12; --bg2:#0f131b; --card:#141a24; --line:#222c3a;
+    --ink:#eaf0f7; --mut:#8a97a8; --mut2:#5e6b7d;
+    --green:#00e5a0; --purple:#7c5cfc; --orange:#ff6b35;
+    --glow:0 0 60px -12px rgba(0,229,160,.45);
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif; line-height:1.55;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  h1,h2,h3,.brand{font-family:'Space Grotesk',sans-serif; letter-spacing:-.02em; line-height:1.05}
+  a{color:inherit; text-decoration:none}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+  .accent{color:var(--green)}
+
+  /* ambient background */
+  .glow-a,.glow-b{position:fixed; border-radius:50%; filter:blur(90px); opacity:.5; z-index:0; pointer-events:none}
+  .glow-a{width:520px;height:520px; background:radial-gradient(circle,rgba(0,229,160,.35),transparent 70%); top:-180px; right:-120px}
+  .glow-b{width:480px;height:480px; background:radial-gradient(circle,rgba(124,92,252,.30),transparent 70%); top:420px; left:-160px}
+
+  /* nav */
+  nav{position:sticky; top:0; z-index:50; backdrop-filter:blur(12px);
+    background:rgba(11,13,18,.72); border-bottom:1px solid var(--line)}
+  .nav-in{display:flex; align-items:center; justify-content:space-between; height:66px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; font-size:20px}
+  .logo{width:30px;height:30px; border-radius:9px; display:grid; place-items:center;
+    background:linear-gradient(135deg,var(--green),#00b37e); color:#04120d; font-weight:700; box-shadow:var(--glow)}
+  .nav-links{display:flex; align-items:center; gap:28px}
+  .nav-links a{color:var(--mut); font-size:15px; font-weight:500; transition:.2s}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:15px;
+    padding:11px 20px; border-radius:11px; cursor:pointer; border:1px solid transparent; transition:.2s; font-family:'Inter'}
+  .btn-primary{background:var(--green); color:#04120d; box-shadow:var(--glow)}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 0 70px -10px rgba(0,229,160,.6)}
+  .btn-ghost{background:transparent; border-color:var(--line); color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--green); color:var(--green)}
+
+  section{position:relative; z-index:1}
+
+  /* hero */
+  .hero{padding:88px 0 60px; display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center}
+  .pill{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--green);
+    background:rgba(0,229,160,.08); border:1px solid rgba(0,229,160,.25); padding:6px 13px; border-radius:100px; margin-bottom:22px}
+  .pill .dot{width:7px;height:7px;border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green)}
+  h1.hero-h{font-size:clamp(40px,6vw,62px); font-weight:700}
+  h1.hero-h .grad{background:linear-gradient(120deg,var(--green),#5effc7 60%,var(--purple));
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
+  .sub{color:var(--mut); font-size:19px; margin:22px 0 32px; max-width:520px}
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center}
+  .micro{color:var(--mut2); font-size:13px; margin-top:16px}
+
+  /* phone mock */
+  .mock{justify-self:center; position:relative}
+  .phone{width:300px; background:var(--bg2); border:1px solid var(--line); border-radius:30px; padding:16px;
+    box-shadow:0 40px 120px -30px rgba(0,0,0,.8), 0 0 0 6px #0a0c11; position:relative}
+  .phone::before{content:""; position:absolute; top:14px; left:50%; transform:translateX(-50%);
+    width:90px; height:5px; border-radius:100px; background:#2a3443}
+  .mock-head{display:flex; align-items:center; justify-content:space-between; padding:16px 6px 14px}
+  .mock-title{font-family:'Space Grotesk'; font-weight:600; font-size:17px}
+  .chip{font-size:11px; font-weight:600; color:var(--green); background:rgba(0,229,160,.1); padding:4px 10px; border-radius:100px}
+  .row{display:flex; align-items:center; gap:12px; padding:12px 10px; border-radius:14px; margin-bottom:8px; background:var(--card); border:1px solid var(--line)}
+  .row.lead{background:linear-gradient(100deg,rgba(0,229,160,.14),rgba(0,229,160,.03)); border-color:rgba(0,229,160,.3)}
+  .rank{width:24px; font-weight:700; color:var(--mut); font-family:'Space Grotesk'; text-align:center}
+  .row.lead .rank{color:var(--green)}
+  .av{width:34px;height:34px;border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:14px; color:#0a0c11}
+  .nm{flex:1; font-weight:600; font-size:14px}
+  .nm small{display:block; color:var(--mut2); font-weight:500; font-size:11.5px}
+  .pts{font-family:'Space Grotesk'; font-weight:700; font-size:15px}
+  .flame{font-size:12px; color:var(--orange); font-weight:600}
+  .mock-foot{display:flex; gap:8px; margin-top:10px}
+  .mini-btn{flex:1; text-align:center; font-size:12.5px; font-weight:600; padding:10px; border-radius:11px}
+  .mini-log{background:var(--green); color:#04120d}
+  .mini-bet{background:var(--card); border:1px solid var(--line); color:var(--ink)}
+  .float{position:absolute; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 14px;
+    font-size:13px; font-weight:600; box-shadow:0 20px 50px -20px rgba(0,0,0,.7); animation:bob 4s ease-in-out infinite}
+  .float.a{top:30px; left:-44px; color:var(--green)}
+  .float.b{bottom:70px; right:-40px; color:var(--purple); animation-delay:1.5s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+  /* strip */
+  .strip{border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--bg2); padding:26px 0}
+  .strip-in{display:flex; justify-content:center; gap:46px; flex-wrap:wrap; color:var(--mut); font-weight:500; font-size:14px}
+  .strip b{color:var(--ink); font-family:'Space Grotesk'}
+
+  /* section heads */
+  .sec{padding:86px 0}
+  .eyebrow{color:var(--green); font-weight:600; font-size:14px; letter-spacing:.04em; text-transform:uppercase; margin-bottom:12px}
+  .sec h2{font-size:clamp(30px,4vw,42px); font-weight:700; max-width:620px}
+  .sec .lead{color:var(--mut); font-size:18px; margin-top:16px; max-width:560px}
+
+  /* steps */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:48px}
+  .step{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:28px; position:relative; overflow:hidden; transition:.25s}
+  .step:hover{border-color:rgba(0,229,160,.35); transform:translateY(-4px)}
+  .step .no{font-family:'Space Grotesk'; font-weight:700; font-size:14px; color:#04120d; background:var(--green);
+    width:30px;height:30px; border-radius:9px; display:grid; place-items:center; margin-bottom:18px}
+  .step h3{font-size:20px; margin-bottom:8px}
+  .step p{color:var(--mut); font-size:15px}
+
+  /* features */
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:48px}
+  .feat{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; transition:.25s}
+  .feat:hover{border-color:var(--line); background:#161d28; transform:translateY(-3px)}
+  .fi{width:42px;height:42px;border-radius:11px; display:grid; place-items:center; font-size:20px; margin-bottom:16px; background:rgba(0,229,160,.1)}
+  .feat:nth-child(2) .fi{background:rgba(124,92,252,.12)}
+  .feat:nth-child(3) .fi{background:rgba(255,107,53,.12)}
+  .feat:nth-child(4) .fi{background:rgba(0,229,160,.1)}
+  .feat:nth-child(5) .fi{background:rgba(124,92,252,.12)}
+  .feat:nth-child(6) .fi{background:rgba(255,107,53,.12)}
+  .feat h3{font-size:18px; margin-bottom:7px}
+  .feat p{color:var(--mut); font-size:14.5px}
+
+  /* bet band */
+  .band{background:linear-gradient(120deg,rgba(124,92,252,.12),rgba(0,229,160,.08)); border:1px solid var(--line); border-radius:24px; padding:52px; text-align:center; margin:30px 0}
+  .band h2{font-size:clamp(26px,3.5vw,38px); max-width:680px; margin:0 auto}
+  .band p{color:var(--mut); font-size:18px; margin:16px auto 0; max-width:560px}
+
+  /* final cta */
+  .final{text-align:center; padding:96px 0}
+  .final h2{font-size:clamp(34px,5vw,54px); font-weight:700}
+  .final p{color:var(--mut); font-size:19px; margin:20px auto 34px; max-width:500px}
+
+  footer{border-top:1px solid var(--line); padding:34px 0; color:var(--mut2); font-size:14px}
+  .foot-in{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px}
+
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr; padding:48px 0 30px; text-align:center}
+    .cta-row{justify-content:center}
+    .sub{margin-left:auto;margin-right:auto}
+    .mock{margin-top:30px}
+    .nav-links a:not(.btn){display:none}
+    .steps,.grid{grid-template-columns:1fr}
+    .band{padding:36px 22px}
+    .float.a{left:-10px} .float.b{right:-6px}
+  }
+</style>
+</head>
+<body>
+<div class="glow-a"></div><div class="glow-b"></div>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand"><span class="logo">S</span>SquadStreak</div>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#bets">Prize bets</a>
+      <a href="#app" class="btn btn-primary">Launch app →</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero wrap">
+  <div>
+    <span class="pill"><span class="dot"></span>Accountability, but make it a competition</span>
+    <h1 class="hero-h">Habits stick when your <span class="grad">squad's watching.</span></h1>
+    <p class="sub">Create any challenge — gym, no junk, no smoke, study hours — set the points, rally your crew, and compete to keep the streak alive. With real stakes on the line.</p>
+    <div class="cta-row">
+      <a href="#app" class="btn btn-primary">Start a challenge — free</a>
+      <a href="#how" class="btn btn-ghost">See how it works</a>
+    </div>
+    <p class="micro">No cost. No app store. Add to home screen and go. 💪</p>
+  </div>
+
+  <div class="mock">
+    <div class="float a">🔥 12-day streak</div>
+    <div class="float b">🏆 Weekly winner</div>
+    <div class="phone">
+      <div class="mock-head">
+        <div>
+          <div class="mock-title">No-Junk December</div>
+          <div style="color:var(--mut2);font-size:12px">Week 3 · 6 members</div>
+        </div>
+        <span class="chip">LIVE</span>
+      </div>
+      <div class="row lead">
+        <div class="rank">1</div>
+        <div class="av" style="background:var(--green)">Y</div>
+        <div class="nm">Yugal <small>7 clean days · +4 bonus</small></div>
+        <div style="text-align:right"><div class="pts accent">148</div><div class="flame">🔥 12</div></div>
+      </div>
+      <div class="row">
+        <div class="rank">2</div>
+        <div class="av" style="background:var(--purple)">V</div>
+        <div class="nm">Vikas <small>6 clean days</small></div>
+        <div style="text-align:right"><div class="pts">141</div><div class="flame">🔥 9</div></div>
+      </div>
+      <div class="row">
+        <div class="rank">3</div>
+        <div class="av" style="background:var(--orange)">D</div>
+        <div class="nm">Dushyant <small>5 clean days</small></div>
+        <div style="text-align:right"><div class="pts">119</div><div class="flame">🔥 4</div></div>
+      </div>
+      <div class="mock-foot">
+        <div class="mini-btn mini-log">✓ Log today</div>
+        <div class="mini-btn mini-bet">🎲 Place a bet</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap strip-in">
+    <span><b>Any</b> challenge, your rules</span>
+    <span><b>Weekly &amp; monthly</b> leaderboard wins</span>
+    <span><b>Prize bets</b> to raise the stakes</span>
+    <span><b>₹0</b> to run &amp; play</span>
+  </div>
+</div>
+
+<section class="sec wrap" id="how">
+  <div class="eyebrow">How it works</div>
+  <h2>Three steps from "I should" to "we're competing."</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="no">1</div>
+      <h3>Create a challenge</h3>
+      <p>Name it, pick what counts, and set the points yourself — gym +10, junk −10, whatever your crew agrees on. Choose weekly, monthly, or a custom run.</p>
+    </div>
+    <div class="step">
+      <div class="no">2</div>
+      <h3>Invite your squad</h3>
+      <p>Share an invite link. Friends join in one tap, pick their name, and everyone's on the same live board — synced across every phone.</p>
+    </div>
+    <div class="step">
+      <div class="no">3</div>
+      <h3>Log, compete, win</h3>
+      <p>Log daily, build streaks, watch the leaderboard move in real time. At the end of each week or month, a winner is crowned — and bets get settled.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="features">
+  <div class="eyebrow">What's inside</div>
+  <h2>Everything you need to make quitting embarrassing.</h2>
+  <div class="grid">
+    <div class="feat"><div class="fi">🎯</div><h3>Challenges, your way</h3><p>Fitness, no-junk, no-smoke, study hours, reading — if you can log it daily, you can compete on it.</p></div>
+    <div class="feat"><div class="fi">⚖️</div><h3>You set the points</h3><p>Define exactly what scores what. Reward the good, penalize the bad, add bonuses. Your challenge, your rulebook.</p></div>
+    <div class="feat"><div class="fi">🔥</div><h3>Streaks that sting to break</h3><p>Every day you log builds a streak. Miss a day and everyone sees it. Nothing keeps you honest like a flame you don't want to lose.</p></div>
+    <div class="feat"><div class="fi">🏆</div><h3>Weekly &amp; monthly wins</h3><p>Pick the tenure. Leaderboards reset and crown a champion on your schedule — bragging rights, on repeat.</p></div>
+    <div class="feat"><div class="fi">🎲</div><h3>Prize bets</h3><p>Put something on the line — "loser buys dinner." Set the stakes as text, settle them when the period ends.</p></div>
+    <div class="feat"><div class="fi">📲</div><h3>Live &amp; installable</h3><p>Real-time across every phone, works offline, installs to your home screen like a native app. No store, no cost.</p></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="bets">
+  <div class="band">
+    <h2>Accountability only works when cheating is <span class="accent">awkward.</span></h2>
+    <p>So nothing counts until your squad can see it, a live leaderboard keeps the pressure on, and a prize bet means there's always something to lose. That's the whole trick.</p>
+  </div>
+</section>
+
+<section class="final wrap" id="app">
+  <h2>Rally your squad.<br>Keep the streak alive.</h2>
+  <p>Start your first challenge in under a minute — free, forever.</p>
+  <div class="cta-row" style="justify-content:center">
+    <a href="#" class="btn btn-primary" style="font-size:17px;padding:15px 30px">Start a challenge →</a>
+  </div>
+  <p class="micro">Coming soon at squadstreak · built by Yugal</p>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div class="brand" style="font-size:17px"><span class="logo" style="width:26px;height:26px;font-size:14px">S</span>SquadStreak</div>
+    <div>Keep each other honest. © 2026</div>
+  </div>
+</footer>
+</body>
+</html>
