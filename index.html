@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>SquadStreak — Keep each other honest</title>
-<meta name="description" content="Turn any habit into a game your crew plays every day. You push harder when it's a competition — especially against your friends." />
+<meta name="description" content="Turn any habit into a game your squad plays every day. You push harder when it's a competition — especially against your friends." />
 <meta name="theme-color" content="#ffffff" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2300c489'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='19' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3ES%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -53,7 +53,7 @@
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
   h1.hh{font-size:clamp(30px,5.2vw,58px); font-weight:700; overflow-wrap:break-word}
   h1.hh .g{background:linear-gradient(115deg,var(--green-ink),var(--green) 55%,var(--purple)); -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-  .hsub{color:var(--mut); font-size:18px; margin:20px 0 30px; max-width:430px}
+  .hsub{color:var(--mut); font-size:18px; margin:20px 0 30px; max-width:470px}
   .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
   .comingsoon{margin-top:16px;font-size:14.5px;font-weight:600;color:var(--green-ink)}
   .trust{display:flex;align-items:center;gap:10px; margin-top:22px; color:var(--faint); font-size:13px;font-weight:500; flex-wrap:wrap}
@@ -125,6 +125,46 @@
   .demo-dots{display:flex;gap:7px;justify-content:center;margin-top:16px}
   .demo-dots i{width:7px;height:7px;border-radius:50%;background:var(--line2);transition:.3s}
   .demo-dots i.on{background:var(--green);width:20px;border-radius:100px}
+
+
+  /* ---- hero rotating word ---- */
+  .rotw,.rote{display:inline-block; transition:opacity .35s ease, transform .35s cubic-bezier(.2,.7,.2,1)}
+  .rotw.out,.rote.out{opacity:0; transform:translateY(14px) scale(.96)}
+
+  /* ---- demo polish ---- */
+  .demo-glow{position:absolute; inset:-30px -20px; z-index:0; pointer-events:none; filter:blur(34px); opacity:.55;
+    background:radial-gradient(circle at 20% 15%,rgba(0,196,137,.45),transparent 50%),radial-gradient(circle at 85% 30%,rgba(124,92,252,.35),transparent 50%),radial-gradient(circle at 50% 95%,rgba(255,107,53,.30),transparent 55%)}
+  .demo-card{z-index:1; border-color:rgba(255,255,255,.9); background:linear-gradient(180deg,#fff,#fbfdfc)}
+  .fl-e{position:absolute; z-index:3; font-size:30px; filter:drop-shadow(0 8px 12px rgba(16,24,40,.25)); animation:floaty 5s ease-in-out infinite; pointer-events:none}
+  .fl-e.e1{top:-18px; left:-22px}
+  .fl-e.e2{top:34%; right:-26px; animation-delay:-1.2s}
+  .fl-e.e3{bottom:34px; left:-24px; animation-delay:-2.4s}
+  .fl-e.e4{bottom:-14px; right:18px; font-size:26px; animation-delay:-3.4s}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-12px) rotate(6deg)}}
+  .task .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:18px;flex-shrink:0; transition:.3s}
+  .task.done{box-shadow:0 10px 22px -16px rgba(0,196,137,.9); transform:translateX(2px)}
+  .task.done .ic{transform:scale(1.12) rotate(-6deg)}
+  .scr-title{font-size:19px}
+  .logbtn{background:linear-gradient(135deg,#2de3ac,#00c489); position:relative}
+  .confetti{position:absolute; left:50%; bottom:46px; width:0; height:0; pointer-events:none}
+  .confetti i{position:absolute; width:8px; height:12px; border-radius:2px; opacity:0}
+  .confetti.go i{animation:conf 1s cubic-bezier(.15,.7,.3,1) forwards}
+  @keyframes conf{0%{opacity:1; transform:translate(0,0) rotate(0)}100%{opacity:0; transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+  .rk{font-size:20px}
+  .av{position:relative; box-shadow:0 8px 16px -8px rgba(16,24,40,.4)}
+  .crown{position:absolute; top:-15px; left:50%; transform:translateX(-50%) rotate(-10deg) scale(0); font-size:18px; transition:.4s .5s cubic-bezier(.3,1.6,.5,1)}
+  .lrow.lead .crown{transform:translateX(-50%) rotate(-10deg) scale(1)}
+  .bar{position:relative}
+  .bar-top{font-size:22px; opacity:0; transform:translateY(8px); transition:.5s .8s; line-height:1}
+  .scr.on .bar-top{opacity:1; transform:none}
+  .aura{position:absolute; width:240px; height:240px; top:50%; left:50%; transform:translate(-50%,-56%); border-radius:50%; z-index:-1;
+    background:radial-gradient(circle,rgba(255,107,53,.28),transparent 68%); animation:pulse 2.4s infinite}
+  .aura.green{background:radial-gradient(circle,rgba(0,196,137,.28),transparent 68%)}
+  .big-emoji{font-size:64px; filter:drop-shadow(0 10px 14px rgba(255,107,53,.35)); animation:floaty 3s ease-in-out infinite}
+  .pip.on{transform:scale(1.15)}
+  .big-chip{box-shadow:0 8px 18px -10px rgba(255,107,53,.7)}
+  .chip{box-shadow:0 4px 10px -6px rgba(0,196,137,.7)}
+  @media(max-width:600px){.fl-e.e1{left:-8px}.fl-e.e2{right:-10px}.fl-e.e3{left:-10px}}
 
   /* strip facts */
   .facts{display:grid;grid-template-columns:repeat(3,1fr); gap:16px; padding:18px 0 10px}
@@ -208,9 +248,9 @@
 <!-- HERO -->
 <section class="hero wrap">
   <div>
-    <span class="pill"><span class="dot"></span>Habits, but make it a competition</span>
-    <h1 class="hh">You push harder when you're <span class="g">up against your friends.</span></h1>
-    <p class="hsub">SquadStreak turns any habit into a daily game your crew competes in. Log it, climb the board, keep the streak alive.</p>
+    <span class="pill"><span class="dot"></span>Habits, but make it a competition 🏆</span>
+    <h1 class="hh">Challenge your friends to a <span class="rotw g" id="rotw">Gym</span> <span style="white-space:nowrap">streak <span class="rote" id="rote">💪</span></span></h1>
+    <p class="hsub">Pick a habit, invite your squad and compete daily on a live leaderboard. You push harder when your friends are watching, and you all grow together. 🚀</p>
     <div class="cta-row">
       <a href="#" class="btn btn-primary js-cta">Start a challenge — free</a>
       <a href="#how" class="btn btn-ghost">See how →</a>
@@ -220,49 +260,52 @@
       <div class="dots">
         <span style="background:#00c489">Y</span><span style="background:#7c5cfc">V</span><span style="background:#ff6b35">D</span><span style="background:#0c1320">+</span>
       </div>
-      Built for crews who'd rather compete than quit.
+      Built for squads who'd rather compete than quit.
     </div>
   </div>
 
   <!-- animated app demo -->
   <div class="demo">
+    <div class="demo-glow"></div>
+    <span class="fl-e e1">🔥</span><span class="fl-e e2">💪</span><span class="fl-e e3">🏆</span><span class="fl-e e4">⚡</span>
     <div class="demo-card">
       <!-- screen 1: log form -->
       <div class="scr on" id="scrForm">
         <div class="scr-head">
-          <div class="scr-title">Log today</div>
+          <div class="scr-title">Log today ✨</div>
           <span class="chip">No-Junk Dec</span>
         </div>
-        <div class="scr-sub">Tuesday · tap what you did</div>
-        <div class="task" data-p="10"><div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 13l4 4L19 7"/></svg></div><div class="t">Hit the gym</div><div class="p">+10</div></div>
-        <div class="task" data-p="8"><div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 13l4 4L19 7"/></svg></div><div class="t">No junk food</div><div class="p">+8</div></div>
-        <div class="task" data-p="5"><div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 13l4 4L19 7"/></svg></div><div class="t">10k steps</div><div class="p">+5</div></div>
-        <div class="task" data-p="3"><div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 13l4 4L19 7"/></svg></div><div class="t">Productive day</div><div class="p">+3</div></div>
+        <div class="scr-sub">Tuesday · tap what you did 👇</div>
+        <div class="task" data-p="10"><div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 13l4 4L19 7"/></svg></div><div class="ic" style="background:#e6f9f1">💪</div><div class="t">Hit the gym</div><div class="p">+10</div></div>
+        <div class="task" data-p="8"><div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 13l4 4L19 7"/></svg></div><div class="ic" style="background:#fff0e9">🥗</div><div class="t">No junk food</div><div class="p">+8</div></div>
+        <div class="task" data-p="5"><div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 13l4 4L19 7"/></svg></div><div class="ic" style="background:#efecff">👟</div><div class="t">10k steps</div><div class="p">+5</div></div>
+        <div class="task" data-p="3"><div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 13l4 4L19 7"/></svg></div><div class="ic" style="background:#fff7db">⚡</div><div class="t">Productive day</div><div class="p">+3</div></div>
         <div class="tally"><span class="lbl">Today's points</span><span class="val" id="tallyVal">+0</span></div>
         <div class="logbtn" id="logBtn">Log it ✓</div>
+        <div class="confetti" id="confetti"></div>
       </div>
       <!-- screen 2: leaderboard -->
       <div class="scr" id="scrLb">
         <div class="scr-head">
-          <div class="scr-title">This week</div>
+          <div class="scr-title">This week 🏁</div>
           <span class="chip live">● LIVE</span>
         </div>
         <div class="scr-sub">No-Junk December · 6 bros</div>
         <div class="lb" id="lb">
           <div class="burst" id="burst">You took the lead 🏆</div>
           <div class="lrow you" id="rowYou">
-            <div class="rk">3</div><div class="av" style="background:#00c489">Y</div>
-            <div class="who"><div class="n">You</div><div class="s">7-day streak</div></div>
+            <div class="rk">3</div><div class="av" style="background:linear-gradient(135deg,#00c489,#00916a)">Y<span class="crown">👑</span></div>
+            <div class="who"><div class="n">You</div><div class="s">💪 7-day streak</div></div>
             <div class="score"><div class="pts" data-to="148">122</div><div class="fl">🔥 <span data-to="12">7</span></div></div>
           </div>
           <div class="lrow" id="rowV">
-            <div class="rk">1</div><div class="av" style="background:#7c5cfc">V</div>
-            <div class="who"><div class="n">Vikas</div><div class="s">6-day streak</div></div>
+            <div class="rk">1</div><div class="av" style="background:linear-gradient(135deg,#9b82ff,#7c5cfc)">V</div>
+            <div class="who"><div class="n">Vikas</div><div class="s">🏃 6-day streak</div></div>
             <div class="score"><div class="pts">141</div><div class="fl">🔥 9</div></div>
           </div>
           <div class="lrow" id="rowD">
-            <div class="rk">2</div><div class="av" style="background:#ff6b35">D</div>
-            <div class="who"><div class="n">Dushyant</div><div class="s">5-day streak</div></div>
+            <div class="rk">2</div><div class="av" style="background:linear-gradient(135deg,#ff9a5c,#ff6b35)">D</div>
+            <div class="who"><div class="n">Dushyant</div><div class="s">📚 5-day streak</div></div>
             <div class="score"><div class="pts">133</div><div class="fl">🔥 4</div></div>
           </div>
         </div>
@@ -272,17 +315,17 @@
         <div class="scr-head"><div class="scr-title">This week's grind</div><span class="chip">📈 +38%</span></div>
         <div class="scr-sub">Points per bro</div>
         <div class="bars">
-          <div class="bar"><div class="bar-fill" data-h="60" style="background:#7c5cfc"></div><div class="bar-l">V</div></div>
-          <div class="bar"><div class="bar-fill" data-h="46" style="background:#ff6b35"></div><div class="bar-l">D</div></div>
-          <div class="bar"><div class="bar-fill you" data-h="84" style="background:#00c489"></div><div class="bar-l you">You</div></div>
+          <div class="bar"><div class="bar-fill" data-h="60" style="background:linear-gradient(180deg,#a893ff,#7c5cfc)"></div><div class="bar-l">V</div></div>
+          <div class="bar"><div class="bar-fill" data-h="46" style="background:linear-gradient(180deg,#ffa36b,#ff6b35)"></div><div class="bar-l">D</div></div>
+          <div class="bar"><div class="bar-top">👑</div><div class="bar-fill you" data-h="84" style="background:linear-gradient(180deg,#2de3ac,#00c489)"></div><div class="bar-l you">You</div></div>
           <div class="bar"><div class="bar-fill" data-h="38" style="background:#c7cfda"></div><div class="bar-l">A</div></div>
           <div class="bar"><div class="bar-fill" data-h="28" style="background:#c7cfda"></div><div class="bar-l">M</div></div>
         </div>
-        <div class="graph-note">You're pulling ahead 📈</div>
+        <div class="graph-note">You're pulling ahead 📈🔥</div>
       </div>
       <!-- screen 4: gym streak -->
       <div class="scr center" id="scrStreak">
-        <div class="big-emoji">🔥</div>
+        <div class="aura"></div><div class="big-emoji">🔥</div>
         <div class="big-num" id="streakNum">0</div>
         <div class="big-label">day gym streak</div>
         <div class="pips" id="pips"></div>
@@ -290,7 +333,7 @@
       </div>
       <!-- screen 5: no-smoke streak -->
       <div class="scr center" id="scrSmoke">
-        <div class="big-emoji">🚭</div>
+        <div class="aura green"></div><div class="big-emoji">🚭</div>
         <div class="big-num smoke" id="smokeNum">0</div>
         <div class="big-label">days smoke-free</div>
         <div class="smoke-save">₹<span id="smokeSave">0</span> saved · lungs thank you</div>
@@ -406,15 +449,27 @@
   var STEP=84, timers=[];
   function T(ms,fn){timers.push(setTimeout(fn,ms));}
   function clearT(){timers.forEach(clearTimeout);timers=[];}
-  function place(row,rank){row.style.top=(rank*STEP)+'px'; row.querySelector('.rk').textContent=rank+1;}
+  var MEDALS=['🥇','🥈','🥉'];
+  function place(row,rank){row.style.top=(rank*STEP)+'px'; row.querySelector('.rk').textContent=MEDALS[rank]||(rank+1);}
   function countUp(el,to,ms){var from=parseInt((el.textContent||'').replace(/\D/g,''),10)||0,t0=performance.now();
     (function fr(t){var k=Math.min(1,(t-t0)/ms); el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3))); if(k<1)requestAnimationFrame(fr);})(performance.now());}
 
+  var conf=document.getElementById('confetti'), COLORS=['#00c489','#7c5cfc','#ff6b35','#ffc933','#ff5c8a'];
+  for(var c=0;c<22;c++){var ci=document.createElement('i'); ci.style.background=COLORS[c%5]; conf.appendChild(ci);}
+  function boom(){
+    [].slice.call(conf.children).forEach(function(i){
+      var a=(Math.random()*Math.PI)+Math.PI, d=70+Math.random()*110;
+      i.style.setProperty('--x',(Math.cos(a)*d*1.2).toFixed(0)+'px');
+      i.style.setProperty('--y',(Math.sin(a)*d*1.3).toFixed(0)+'px');
+      i.style.setProperty('--r',(Math.random()*540-270).toFixed(0)+'deg');
+    });
+    conf.classList.remove('go'); void conf.offsetWidth; conf.classList.add('go');
+  }
   function enterLog(){
     tasks.forEach(function(t){t.classList.remove('done')}); tallyVal.textContent='+0'; logBtn.classList.remove('press');
     var total=0;
     tasks.forEach(function(t,i){ T(300+i*360,function(){t.classList.add('done'); total+=parseInt(t.dataset.p,10); tallyVal.textContent='+'+total;}); });
-    T(300+tasks.length*360+250,function(){logBtn.classList.add('press');});
+    T(300+tasks.length*360+250,function(){logBtn.classList.add('press'); boom();});
     return 300+tasks.length*360+900;
   }
   function enterLb(){
@@ -450,6 +505,16 @@
   }
   place(rowV,0); place(rowD,1); place(rowYou,2);
   show(0);
+})();
+
+/* rotating hero habit */
+(function(){
+  var w=document.getElementById('rotw'), e=document.getElementById('rote'); if(!w) return;
+  var L=[['Gym','💪'],['Running','🏃'],['No-Smoking','🚭'],['Study','📚'],['10k Steps','👟'],['Early-Wake','⏰']], k=0;
+  setInterval(function(){
+    w.classList.add('out'); e.classList.add('out');
+    setTimeout(function(){ k=(k+1)%L.length; w.textContent=L[k][0]; e.textContent=L[k][1]; w.classList.remove('out'); e.classList.remove('out'); },380);
+  },2600);
 })();
 
 /* early-access modal */
