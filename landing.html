@@ -101,6 +101,31 @@
   .burst{position:absolute; top:-2px; right:10px; background:var(--green); color:#fff; font-size:11px;font-weight:700; padding:5px 11px;border-radius:100px; opacity:0; transform:translateY(6px) scale(.9); transition:.3s; box-shadow:var(--shadow-sm)}
   .burst.show{opacity:1;transform:none}
 
+  /* graph screen */
+  .bars{display:flex;align-items:flex-end;justify-content:space-between;gap:12px; height:252px; margin-top:6px}
+  .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;height:100%}
+  .bar-fill{width:100%;max-width:46px;border-radius:10px 10px 3px 3px;height:0;transition:height .9s cubic-bezier(.2,.75,.2,1)}
+  .bar-fill.you{box-shadow:0 10px 22px -10px rgba(0,196,137,.85)}
+  .bar-l{font-size:13px;font-weight:700;color:var(--mut)}
+  .bar-l.you{color:var(--green-ink)}
+  .graph-note{text-align:center;margin-top:16px;font-weight:700;color:var(--green-ink);font-size:14px}
+  /* centered stat screens */
+  .scr.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px}
+  .big-emoji{font-size:50px;margin-bottom:4px}
+  .big-num{font-family:'Space Grotesk';font-weight:700;font-size:82px;line-height:1; background:linear-gradient(120deg,#ff8a3d,#ff6b35);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .big-num.smoke{background:linear-gradient(120deg,var(--green-ink),var(--green));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .big-label{font-size:17px;color:var(--mut);font-weight:600}
+  .pips{display:flex;gap:6px;margin:16px 0}
+  .pip{width:14px;height:14px;border-radius:50%;background:var(--line2);transition:.2s}
+  .pip.on{background:var(--orange);box-shadow:0 0 8px rgba(255,107,53,.7)}
+  .smoke-save{color:var(--mut);font-weight:600;font-size:14px;margin-top:6px}
+  .big-chip{margin-top:16px;background:var(--orange-soft);color:#c2410c;font-weight:700;font-size:13px;padding:8px 15px;border-radius:100px}
+  .big-chip.green{background:var(--green-soft);color:var(--green-ink)}
+  /* carousel dots */
+  .demo-dots{display:flex;gap:7px;justify-content:center;margin-top:16px}
+  .demo-dots i{width:7px;height:7px;border-radius:50%;background:var(--line2);transition:.3s}
+  .demo-dots i.on{background:var(--green);width:20px;border-radius:100px}
+
   /* strip facts */
   .facts{display:grid;grid-template-columns:repeat(3,1fr); gap:16px; padding:18px 0 10px}
   .fact{background:#fff;border:1px solid var(--line);border-radius:18px; padding:26px 24px; box-shadow:var(--shadow-sm)}
@@ -149,6 +174,18 @@
   footer{border-top:1px solid var(--line); padding:30px 0;color:var(--faint);font-size:14px}
   .foot-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 
+  /* early-access modal */
+  .modal-ov{position:fixed;inset:0;z-index:100; background:rgba(12,19,32,.55); backdrop-filter:blur(5px); display:grid;place-items:center;padding:20px; opacity:0;pointer-events:none;transition:.25s}
+  .modal-ov.open{opacity:1;pointer-events:auto}
+  .modal{background:#fff;border-radius:22px;max-width:390px;width:100%;padding:36px 30px 28px;text-align:center;position:relative; box-shadow:var(--shadow); transform:translateY(14px) scale(.96);transition:.3s cubic-bezier(.2,.7,.2,1)}
+  .modal-ov.open .modal{transform:none}
+  .modal-x{position:absolute;top:12px;right:16px;background:none;border:none;font-size:26px;line-height:1;color:var(--faint);cursor:pointer}
+  .modal-emoji{font-size:46px}
+  .modal h3{font-size:25px;margin:10px 0 10px}
+  .modal p{color:var(--mut);font-size:15px;margin-bottom:22px}
+  .modal .btn{width:100%;justify-content:center;font-size:16px;padding:14px}
+  .modal-foot{color:var(--faint);font-size:12.5px;margin-top:14px}
+
   @media(max-width:980px){
     .hero{grid-template-columns:1fr;text-align:center;padding:40px 0 20px}
     .cta-row,.trust{justify-content:center}
@@ -164,7 +201,7 @@
 <nav>
   <div class="wrap nav-in">
     <div class="brand"><span class="logo">S</span>SquadStreak</div>
-    <a href="https://wa.me/917017497958?text=Hi!%20I%20want%20early%20access%20to%20SquadStreak" target="_blank" rel="noopener" class="btn btn-primary">Say hi 👋</a>
+    <a href="#" class="btn btn-primary js-cta">Start free →</a>
   </div>
 </nav>
 
@@ -175,10 +212,10 @@
     <h1 class="hh">You push harder when you're <span class="g">up against your friends.</span></h1>
     <p class="hsub">SquadStreak turns any habit into a daily game your crew competes in. Log it, climb the board, keep the streak alive.</p>
     <div class="cta-row">
-      <a href="https://wa.me/917017497958?text=Hi!%20I%20want%20early%20access%20to%20SquadStreak" target="_blank" rel="noopener" class="btn btn-primary">👋 Say hi — get early access</a>
+      <a href="#" class="btn btn-primary js-cta">Start a challenge — free</a>
       <a href="#how" class="btn btn-ghost">See how →</a>
     </div>
-    <p class="comingsoon">🚀 Coming soon — be one of the first. Say hi and I'll ping you the day it launches.</p>
+    <p class="comingsoon">🚀 Launching soon — tap any button to grab early access.</p>
     <div class="trust">
       <div class="dots">
         <span style="background:#00c489">Y</span><span style="background:#7c5cfc">V</span><span style="background:#ff6b35">D</span><span style="background:#0c1320">+</span>
@@ -230,7 +267,37 @@
           </div>
         </div>
       </div>
+      <!-- screen 3: progress graph -->
+      <div class="scr" id="scrGraph">
+        <div class="scr-head"><div class="scr-title">This week's grind</div><span class="chip">📈 +38%</span></div>
+        <div class="scr-sub">Points per bro</div>
+        <div class="bars">
+          <div class="bar"><div class="bar-fill" data-h="60" style="background:#7c5cfc"></div><div class="bar-l">V</div></div>
+          <div class="bar"><div class="bar-fill" data-h="46" style="background:#ff6b35"></div><div class="bar-l">D</div></div>
+          <div class="bar"><div class="bar-fill you" data-h="84" style="background:#00c489"></div><div class="bar-l you">You</div></div>
+          <div class="bar"><div class="bar-fill" data-h="38" style="background:#c7cfda"></div><div class="bar-l">A</div></div>
+          <div class="bar"><div class="bar-fill" data-h="28" style="background:#c7cfda"></div><div class="bar-l">M</div></div>
+        </div>
+        <div class="graph-note">You're pulling ahead 📈</div>
+      </div>
+      <!-- screen 4: gym streak -->
+      <div class="scr center" id="scrStreak">
+        <div class="big-emoji">🔥</div>
+        <div class="big-num" id="streakNum">0</div>
+        <div class="big-label">day gym streak</div>
+        <div class="pips" id="pips"></div>
+        <div class="big-chip">🏅 +50 bonus unlocked</div>
+      </div>
+      <!-- screen 5: no-smoke streak -->
+      <div class="scr center" id="scrSmoke">
+        <div class="big-emoji">🚭</div>
+        <div class="big-num smoke" id="smokeNum">0</div>
+        <div class="big-label">days smoke-free</div>
+        <div class="smoke-save">₹<span id="smokeSave">0</span> saved · lungs thank you</div>
+        <div class="big-chip green">🏆 Longest in your squad</div>
+      </div>
     </div>
+    <div class="demo-dots" id="demoDots"></div>
   </div>
 </section>
 
@@ -287,8 +354,8 @@
 <!-- FINAL -->
 <section class="final wrap" id="start">
   <h2>Rally your squad.</h2>
-  <p>Coming soon, dear user. Say hi on WhatsApp and I'll ping you the moment it's live.</p>
-  <a href="https://wa.me/917017497958?text=Hi!%20I%20want%20early%20access%20to%20SquadStreak" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:17px;padding:16px 32px">👋 Say hi on WhatsApp</a>
+  <p>Launching soon, dear user. Tap below and I'll ping you the moment it's live.</p>
+  <a href="#" class="btn btn-primary js-cta" style="font-size:17px;padding:16px 32px">Start a challenge →</a>
 </section>
 
 <footer>
@@ -297,6 +364,18 @@
     <div>Keep each other honest. © 2026</div>
   </div>
 </footer>
+
+<!-- early-access modal -->
+<div class="modal-ov" id="ctaModal" role="dialog" aria-modal="true" aria-label="Early access">
+  <div class="modal">
+    <button class="modal-x" aria-label="Close">×</button>
+    <div class="modal-emoji">🚀</div>
+    <h3>We're almost there</h3>
+    <p>SquadStreak isn't live yet — but you can be first in. Say hi and I'll ping you the day it drops.</p>
+    <a href="https://wa.me/917017497958?text=Hi!%20I%20want%20early%20access%20to%20SquadStreak" target="_blank" rel="noopener" class="btn btn-primary">👋 Say hi on WhatsApp</a>
+    <div class="modal-foot">No spam. Just one message when it's ready.</div>
+  </div>
+</div>
 
 <script>
 /* scroll reveal */
@@ -308,57 +387,80 @@
     els.forEach(function(e,i){e.style.transitionDelay=((i%3)*0.07).toFixed(2)+'s';io.observe(e)});}
 })();
 
-/* animated demo loop */
+/* animated demo — multi-card carousel */
 (function(){
-  var form=document.getElementById('scrForm'), lb=document.getElementById('scrLb');
-  var tasks=form.querySelectorAll('.task'), tallyVal=document.getElementById('tallyVal'), logBtn=document.getElementById('logBtn');
-  var rowYou=document.getElementById('rowYou'), rowV=document.getElementById('rowV'), rowD=document.getElementById('rowD');
-  var burst=document.getElementById('burst');
-  var STEP=84; // row vertical spacing
-  var timers=[];
-  function at(ms,fn){timers.push(setTimeout(fn,ms));}
-  function clearAll(){timers.forEach(clearTimeout);timers=[];}
+  var card=document.querySelector('.demo-card');
+  var screens=[].slice.call(card.querySelectorAll('.scr'));
+  var tasks=[].slice.call(document.querySelectorAll('#scrForm .task'));
+  var tallyVal=document.getElementById('tallyVal'), logBtn=document.getElementById('logBtn');
+  var rowYou=document.getElementById('rowYou'), rowV=document.getElementById('rowV'), rowD=document.getElementById('rowD'), burst=document.getElementById('burst');
+  var graphBars=[].slice.call(document.querySelectorAll('#scrGraph .bar-fill'));
+  var streakNum=document.getElementById('streakNum');
+  var pipsWrap=document.getElementById('pips');
+  for(var i=0;i<10;i++){var sp=document.createElement('span');sp.className='pip';pipsWrap.appendChild(sp);}
+  var pips=[].slice.call(pipsWrap.children);
+  var smokeNum=document.getElementById('smokeNum'), smokeSave=document.getElementById('smokeSave');
+  var dotsWrap=document.getElementById('demoDots');
+  screens.forEach(function(){dotsWrap.appendChild(document.createElement('i'));});
+  var dots=[].slice.call(dotsWrap.children);
+  var STEP=84, timers=[];
+  function T(ms,fn){timers.push(setTimeout(fn,ms));}
+  function clearT(){timers.forEach(clearTimeout);timers=[];}
+  function place(row,rank){row.style.top=(rank*STEP)+'px'; row.querySelector('.rk').textContent=rank+1;}
+  function countUp(el,to,ms){var from=parseInt((el.textContent||'').replace(/\D/g,''),10)||0,t0=performance.now();
+    (function fr(t){var k=Math.min(1,(t-t0)/ms); el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3))); if(k<1)requestAnimationFrame(fr);})(performance.now());}
 
-  function place(row, rank){ row.style.top=(rank*STEP)+'px'; row.querySelector('.rk').textContent=rank+1; }
-  function countUp(el,to,ms){var from=parseInt(el.textContent,10)||0,t0=performance.now();
-    function fr(t){var k=Math.min(1,(t-t0)/ms); el.textContent=Math.round(from+(to-from)*(k<1?1-Math.pow(1-k,3):1)); if(k<1)requestAnimationFrame(fr);} requestAnimationFrame(fr);}
-
-  function reset(){
-    clearAll();
-    form.classList.add('on'); lb.classList.remove('on');
-    tasks.forEach(function(t){t.classList.remove('done')});
-    tallyVal.textContent='+0'; logBtn.classList.remove('press');
-    burst.classList.remove('show');
-    // leaderboard start state: You #3, Dushyant #2, Vikas #1
-    place(rowV,0); place(rowD,1); place(rowYou,2);
-    rowYou.classList.remove('lead');
-    rowYou.querySelector('.pts').textContent='122'; rowYou.querySelector('.fl span').textContent='7';
-    run();
-  }
-  function run(){
+  function enterLog(){
+    tasks.forEach(function(t){t.classList.remove('done')}); tallyVal.textContent='+0'; logBtn.classList.remove('press');
     var total=0;
-    // check tasks one by one
-    tasks.forEach(function(t,i){
-      at(600+i*520,function(){ t.classList.add('done'); total+=parseInt(t.dataset.p,10); tallyVal.textContent='+'+total; });
-    });
-    // press log
-    at(600+tasks.length*520+300,function(){ logBtn.classList.add('press'); });
-    // switch to leaderboard
-    at(600+tasks.length*520+750,function(){ form.classList.remove('on'); lb.classList.add('on'); });
-    // You rises to #1
-    at(600+tasks.length*520+1300,function(){
-      place(rowYou,0); place(rowD,2); place(rowV,1);
-      rowYou.classList.add('lead');
-      countUp(rowYou.querySelector('.pts'),148,900);
-      countUp(rowYou.querySelector('.fl span'),12,900);
-    });
-    at(600+tasks.length*520+1700,function(){ burst.classList.add('show'); });
-    // loop
-    at(600+tasks.length*520+4200,reset);
+    tasks.forEach(function(t,i){ T(300+i*360,function(){t.classList.add('done'); total+=parseInt(t.dataset.p,10); tallyVal.textContent='+'+total;}); });
+    T(300+tasks.length*360+250,function(){logBtn.classList.add('press');});
+    return 300+tasks.length*360+900;
   }
-  // init positions then start
+  function enterLb(){
+    place(rowV,0); place(rowD,1); place(rowYou,2); rowYou.classList.remove('lead'); burst.classList.remove('show');
+    rowYou.querySelector('.pts').textContent='122'; rowYou.querySelector('.fl span').textContent='7';
+    T(450,function(){ place(rowYou,0); place(rowD,2); place(rowV,1); rowYou.classList.add('lead'); countUp(rowYou.querySelector('.pts'),148,750); countUp(rowYou.querySelector('.fl span'),12,750); });
+    T(1050,function(){burst.classList.add('show');});
+    return 2700;
+  }
+  function enterGraph(){
+    graphBars.forEach(function(b){b.style.height='0%';});
+    T(120,function(){ graphBars.forEach(function(b){b.style.height=b.dataset.h+'%';}); });
+    return 2500;
+  }
+  function enterStreak(){
+    streakNum.textContent='0'; pips.forEach(function(p){p.classList.remove('on')});
+    T(150,function(){countUp(streakNum,100,1000);});
+    pips.forEach(function(p,i){ T(200+i*85,function(){p.classList.add('on');}); });
+    return 2400;
+  }
+  function enterSmoke(){
+    smokeNum.textContent='0'; smokeSave.textContent='0';
+    T(150,function(){ countUp(smokeNum,45,900); countUp(smokeSave,6750,1100); });
+    return 2400;
+  }
+  var enters=[enterLog,enterLb,enterGraph,enterStreak,enterSmoke];
+  function show(i){
+    clearT();
+    screens.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    dots.forEach(function(d,k){d.classList.toggle('on',k===i)});
+    var dur=enters[i]();
+    T(dur,function(){ show((i+1)%screens.length); });
+  }
   place(rowV,0); place(rowD,1); place(rowYou,2);
-  reset();
+  show(0);
+})();
+
+/* early-access modal */
+(function(){
+  var ov=document.getElementById('ctaModal'); if(!ov) return;
+  function open(e){ if(e){e.preventDefault();} ov.classList.add('open'); }
+  function close(){ ov.classList.remove('open'); }
+  [].slice.call(document.querySelectorAll('.js-cta')).forEach(function(b){ b.addEventListener('click',open); });
+  ov.addEventListener('click',function(e){ if(e.target===ov) close(); });
+  ov.querySelector('.modal-x').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
 })();
 </script>
 </body>
